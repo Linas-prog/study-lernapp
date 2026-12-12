@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff1685"><title>study.</title>
+<style>
+:root{--pink:#ff1685;--pink2:#ff4aa0;--ink:#17131a;--muted:#77717b;--bg:#f7f5f7;--card:#fff;--line:#ece7ed;--soft:#fff0f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+header{background:#17131a;color:#fff;padding:18px 18px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:850;letter-spacing:-1.3px}.logo span{color:var(--pink)}
+.header-sub{font-size:11px;color:#c9c1cb;letter-spacing:1.5px;text-transform:uppercase}
+main{max-width:760px;margin:auto;padding:18px 16px 96px}
+h1{font-size:25px;letter-spacing:-.7px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted)}.small{font-size:12px}.pink{color:var(--pink)}
+.hero{background:linear-gradient(130deg,#17131a 0%,#30212d 100%);color:white;border-radius:20px;padding:20px;margin:8px 0 20px}
+.hero .eyebrow{font-size:11px;color:#ff9ac9;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+.hero h1{font-size:28px;margin:7px 0}.hero p{color:#d5cbd4;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.stat{background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;padding:10px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:#d5cbd4}
+.btn{background:var(--pink);color:white;border-radius:12px;padding:11px 15px;font-weight:750}.btn.dark{background:var(--ink)}.btn.light{background:var(--soft);color:var(--pink)}.btn.ghost{background:white;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;min-height:110px}
+.tile .emoji{font-size:23px;display:block;margin-bottom:8px}.tile b{display:block}.tile span{font-size:12px;color:var(--muted)}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:8;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+.tabs button{background:transparent;color:#817a84;flex:1;max-width:150px;font-size:11px;padding:6px 2px}.tabs button.active{color:var(--pink);font-weight:800}.tabs i{font-style:normal;display:block;font-size:19px;margin-bottom:2px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink);outline-color:var(--pink)}
+textarea{min-height:125px;resize:vertical}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:750;margin:0 0 5px}
+.listitem{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.foldericon{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.badge{font-size:11px;border-radius:20px;padding:4px 8px;background:var(--soft);color:var(--pink);font-weight:750}
+.hidden{display:none!important}.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.option:focus,.option.selected{border-color:var(--pink);background:var(--soft)}
+.progress{height:7px;background:#eee8ee;border-radius:10px;overflow:hidden}.progress span{height:100%;display:block;background:var(--pink);width:0}
+.flash{min-height:180px;display:grid;place-items:center;text-align:center;padding:25px;font-size:21px;font-weight:750}
+.notice{background:#fff6e8;color:#80531a;border-radius:12px;padding:11px;font-size:12px;margin:10px 0}
+.modal{position:fixed;inset:0;background:#17131a88;z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--bg);border-radius:20px 20px 0 0;padding:20px;width:min(760px,100%);max-height:88vh;overflow:auto}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(min-width:650px){.modal{align-items:center}.sheet{border-radius:20px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div><div class="logo">study<span>.</span></div><div class="header-sub">dein lernbereich</div></div><div class="badge" style="background:#30212d;color:#ff9ac9">BETA</div></header>
+<main id="app"></main>
+<nav class="tabs">
+<button data-tab="home" class="active"><i>⌂</i>Start</button>
+<button data-tab="library"><i>▤</i>Bibliothek</button>
+<button data-tab="create"><i>＋</i>Erstellen</button>
+<button data-tab="progress"><i>◷</i>Fortschritt</button>
+</nav>
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=JSON.parse(localStorage.getItem('study_db')||'null')||{folders:[{id:'f1',name:'Allgemein'}],sets:[],minutes:0,done:0};
+let tab='home',activeSet=null,quiz=null,flashIndex=0;
+function save(){localStorage.setItem('study_db',JSON.stringify(db))}
+function uid(){return 'x'+Date.now()+Math.random().toString(16).slice(2,6)}
+function setBy(id){return db.sets.find(s=>s.id===id)}
+function cardsCount(){return db.sets.reduce((n,s)=>n+s.cards.length,0)}
+function render(){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ const a=$('#app');
+ if(tab==='home')a.innerHTML=`
+ <section class="hero"><div class="eyebrow">dein lernbereich</div><h1>Lernen. Verstehen. Weiterkommen.</h1><p>Deine Materialien, deine Lernsets und deine Lernmethoden – an einem Ort.</p><button class="btn" onclick="go('create')">＋ Material hinzufügen</button>
+ <div class="stats"><div class="stat"><b>${db.sets.length}</b><span>Lernsets</span></div><div class="stat"><b>${cardsCount()}</b><span>Lernkarten</span></div><div class="stat"><b>${db.done}</b><span>absolvierte Runden</span></div></div></section>
+ <div class="row between"><h2>Weiterlernen</h2><button class="btn ghost" onclick="go('library')">Alle Sets</button></div>
+ ${db.sets.length?db.sets.slice(0,3).map(setCard).join(''):`<div class="card"><b>Noch keine Lernsets vorhanden</b><p class="muted small">Erstelle einen Ordner und füge eigene Materialien hinzu. Daraus kannst du Lernkarten und Quizze machen.</p><button class="btn" onclick="go('create')">Erstes Lernset erstellen</button></div>`}
+ <h2 style="margin-top:22px">Lernmöglichkeiten</h2><div class="grid">
+ ${tile('🃏','Karteikarten','Wissen aktiv abrufen',()=>startMode('flash'))}
+ ${tile('☑️','Multiple Choice','Antworten auswählen',()=>startMode('mc'))}
+ ${tile('✍️','Lückentext','Begriffe ergänzen',()=>startMode('fill'))}
+ ${tile('↔️','Zuordnen','Begriff und Erklärung verbinden',()=>startMode('match'))}
+ </div>`;
+ if(tab==='library')a.innerHTML=`<div class="row between"><div><h1>Bibliothek</h1><p class="muted small">Deine Ordner und Lernsets</p></div><button class="btn" onclick="newFolder()">＋ Ordner</button></div>
+ ${db.folders.map(f=>`<div class="card"><div class="row between"><h2>📁 ${esc(f.name)}</h2><button class="btn light" onclick="newSet('${f.id}')">＋ Set</button></div>${db.sets.filter(s=>s.folder===f.id).map(setCard).join('')||'<p class="muted small">Noch keine Lernsets in diesem Ordner.</p>'}</div>`).join('')}`;
+ if(tab==='create')a.innerHTML=`<h1>Material hinzufügen</h1><p class="muted">Erstelle ein Lernset aus deinen eigenen Unterlagen.</p>
+ <div class="card"><h2>1. Lernset anlegen</h2><div class="field"><label>Name des Lernsets</label><input id="setname" placeholder="z. B. Biologie – Zellen"></div><div class="field"><label>Ordner</label><select id="folder">${db.folders.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></div><button class="btn" onclick="createSetFromForm()">Lernset erstellen</button></div>
+ <div class="card"><h2>2. Eigenes Material hinzufügen</h2><p class="muted small">Wähle ein Lernset aus, zu dem dein Material gehören soll.</p><div class="field"><label>Lernset</label><select id="targetset">${db.sets.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+ <div class="grid">
+ <label class="tile"><span class="emoji">📷</span><b>Foto / Kamera</b><span>Bild aufnehmen oder auswählen</span><input id="imagefile" type="file" accept="image/*" capture="environment" class="hidden" onchange="readImage(this)"></label>
+ <label class="tile"><span class="emoji">📄</span><b>PDF / Datei</b><span>PDF oder Textdatei importieren</span><input id="docfile" type="file" accept=".pdf,.txt,.md,.csv" class="hidden" onchange="readDoc(this)"></label>
+ <button class="tile" onclick="$('#pastearea').focus()"><span class="emoji">⌨️</span><b>Text einfügen</b><span>Aus Heft, Buch oder Dokument</span></button>
+ </div><div class="field"><label>Oder Text hier einfügen</label><textarea id="pastearea" placeholder="Füge hier deinen Lernstoff ein …"></textarea></div><button class="btn" onclick="importPasted()">Text übernehmen</button><div id="importstatus" class="small muted" style="margin-top:10px"></div></div>
+ <div class="notice">Fotos und PDFs werden im Browser ausgelesen. Für Fotos wird eine OCR-Bibliothek geladen; bei schlechter Bildqualität kann der erkannte Text Fehler enthalten. Deine Daten bleiben zunächst lokal auf diesem Gerät.</div>`;
+ if(tab==='progress')a.innerHTML=`<h1>Dein Fortschritt</h1><p class="muted">Deine Lernübersicht auf diesem Gerät.</p><div class="grid"><div class="card"><span class="muted small">Lernsets</span><h1>${db.sets.length}</h1></div><div class="card"><span class="muted small">Karteikarten</span><h1>${cardsCount()}</h1></div><div class="card"><span class="muted small">Quiz-Runden</span><h1>${db.done}</h1></div></div><div class="card"><h2>Deine Lernsets</h2>${db.sets.map(s=>`<div class="listitem"><div class="foldericon">📚</div><div style="flex:1"><b>${esc(s.name)}</b><div class="muted small">${s.cards.length} Karten</div></div><span class="badge">${s.cards.length?'bereit':'leer'}</span></div>`).join('')||'<p class="muted small">Hier erscheinen deine Lernsets.</p>'}</div>`;
+}
+function tile(icon,title,desc,fn){return `<button class="tile" onclick="${fn.toString().replace(/"/g,'&quot;')}()"><span class="emoji">${icon}</span><b>${title}</b><span>${desc}</span></button>`}
+function setCard(s){return `<div class="listitem"><div class="foldericon">📚</div><div style="flex:1;min-width:0"><b>${esc(s.name)}</b><div class="muted small">${s.cards.length} Lernkarten</div></div><button class="btn light" onclick="openSet('${s.id}')">Öffnen</button></div>`}
+function go(t){tab=t;render()}
+function newFolder(){modal(`<h2>Neuer Ordner</h2><div class="field"><label>Name</label><input id="foldername" placeholder="z. B. EG, Deutsch, Biologie"></div><div class="row"><button class="btn" onclick="saveFolder()">Erstellen</button><button class="btn ghost" onclick="closeModal()">Abbrechen</button></div>`)}
+function saveFolder(){let n=$('#foldername').value.trim();if(!n)return;db.folders.push({id:uid(),name:n});save();closeModal();render()}
+function newSet(folder){modal(`<h2>Neues Lernset</h2><div class="field"><label>Name</label><input id="newsetname" placeholder="Name des Lernsets"></div><button class="btn" onclick="saveSet('${folder}')">Erstellen</button>`)}
+function saveSet(folder){let n=$('#newsetname').value.trim();if(!n)return;db.sets.push({id:uid(),name:n,folder,cards:[],source:''});save();closeModal();render()}
+function createSetFromForm(){let n=$('#setname').value.trim();if(!n){alert('Bitte gib deinem Lernset einen Namen.');return}db.sets.push({id:uid(),name:n,folder:$('#folder').value,cards:[],source:''});save();render();alert('Lernset wurde erstellt.')}
+function modal(html){$('#sheet').innerHTML=html;$('#modal').classList.remove('hidden')}
+function closeModal(){$('#modal').classList.add('hidden')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function selectedSet(){let id=$('#targetset')?.value;return setBy(id)}
+function addTextToSet(text){let s=selectedSet();if(!s){alert('Bitte erst ein Lernset erstellen.');return}let clean=text.trim();if(!clean)return;s.source=(s.source? s.source+'\\n':'')+clean;let made=makeCards(clean);s.cards.push(...made);save();$('#importstatus').innerHTML=`<span class="pink"><b>${made.length} Lernkarten erstellt.</b></span> Du kannst sie prüfen und bearbeiten.`;renderSetPreview(s)}
+function makeCards(text){let lines=text.split(/[\n•;]+/).map(x=>x.trim()).filter(x=>x.length>18);let out=[];
+ for(let line of lines){let parts=line.split(/[:=–-]\s*/);if(parts.length>=2&&parts[0].length<70&&parts.slice(1).join(': ').length>4){out.push({q:parts[0].trim(),a:parts.slice(1).join(': ').trim()});continue}
+ let sentence=line.replace(/[.!?]+$/,'');let words=sentence.split(/\s+/);if(words.length>=6){let idx=words.findIndex(w=>w.length>6&&!/^(Welche|Warum|Damit|Dieses|Diese|Durch)$/i.test(w));if(idx>=2){let answer=words[idx].replace(/[(),]/g,'');words[idx]='________';out.push({q:words.join(' ')+'?',a:answer})}}
+ }
+ if(!out.length){let chunks=text.match(/[^.!?]+[.!?]?/g)||[];out=chunks.map(x=>x.trim()).filter(x=>x.length>15).slice(0,20).map((x,i)=>({q:`Was ist eine wichtige Aussage aus deinem Material (Punkt ${i+1})?`,a:x}))}
+ return out.slice(0,60)}
+function importPasted(){addTextToSet($('#pastearea').value)}
+function renderSetPreview(s){let el=$('#importstatus');if(el)el.innerHTML=`<b class="pink">${s.cards.length} Karten insgesamt.</b> <button class="btn light" onclick="openSet('${s.id}')">Lernset ansehen</button>`}
+async function readImage(input){let file=input.files[0];if(!file)return;let status=$('#importstatus');status.textContent='Foto wird gelesen …';try{await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');let result=await Tesseract.recognize(file,'deu+eng');addTextToSet(result.data.text)}catch(e){status.textContent='Foto konnte nicht automatisch ausgelesen werden. Du kannst den Text unten einfügen.'}}
+async function readDoc(input){let file=input.files[0];if(!file)return;let status=$('#importstatus');status.textContent='Datei wird gelesen …';try{let text='';if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let pdf=await pdfjsLib.getDocument(await file.arrayBuffer()).promise;for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p);let c=await page.getTextContent();text+=c.items.map(x=>x.str).join(' ')+'\\n'}}else{text=await file.text()}addTextToSet(text)}catch(e){status.textContent='Datei konnte nicht gelesen werden. Bitte versuche eine andere Datei oder füge den Text ein.'}}
+function loadScript(src){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}
+function openSet(id){activeSet=id;let s=setBy(id);modal(`<div class="row between"><div><h2>${esc(s.name)}</h2><span class="muted small">${s.cards.length} Lernkarten</span></div><button class="btn ghost" onclick="closeModal()">Schließen</button></div><div class="grid">
+ <button class="tile" onclick="closeModal();startMode('flash','${id}')"><span class="emoji">🃏</span><b>Karteikarten</b><span>Frage und Antwort</span></button>
+ <button class="tile" onclick="closeModal();startMode('mc','${id}')"><span class="emoji">☑️</span><b>Multiple Choice</b><span>Antwort auswählen</span></button>
+ <button class="tile" onclick="closeModal();startMode('fill','${id}')"><span class="emoji">✍️</span><b>Lückentext</b><span>Antwort eintippen</span></button>
+ <button class="tile" onclick="closeModal();startMode('tf','${id}')"><span class="emoji">⚖️</span><b>Richtig / Falsch</b><span>Aussagen prüfen</span></button>
+ <button class="tile" onclick="closeModal();startMode('match','${id}')"><span class="emoji">↔️</span><b>Zuordnen</b><span>Begriff und Erklärung</span></button>
+ <button class="tile" onclick="editCards('${id}')"><span class="emoji">✏️</span><b>Karten bearbeiten</b><span>Ergänzen und korrigieren</span></button></div><hr><button class="btn light" onclick="editCards('${id}')">＋ Karte manuell hinzufügen</button>`)}
+function editCards(id){let s=setBy(id);modal(`<h2>Karten bearbeiten</h2><div class="field"><label>Vorderseite / Frage</label><input id="qnew" placeholder="Begriff oder Frage"></div><div class="field"><label>Rückseite / Antwort</label><textarea id="anew" placeholder="Erklärung oder Antwort"></textarea></div><button class="btn" onclick="saveCard('${id}')">Karte speichern</button><hr>${s.cards.map((c,i)=>`<div class="listitem"><div style="flex:1"><b>${esc(c.q)}</b><div class="muted small">${esc(c.a)}</div></div><button class="btn light" onclick="deleteCard('${id}',${i})">×</button></div>`).join('')}`)}
+function saveCard(id){let q=$('#qnew').value.trim(),a=$('#anew').value.trim();if(!q||!a)return;setBy(id).cards.push({q,a});save();editCards(id)}
+function deleteCard(id,i){setBy(id).cards.splice(i,1);save();editCards(id)}
+function startMode(mode,id){let s=setBy(id||activeSet||db.sets[0]?.id);if(!s||!s.cards.length){alert('Dieses Lernset hat noch keine Karten. Füge zuerst Material hinzu.');return}quiz={mode,set:s,index:0,score:0,answered:false,order:[...s.cards].sort(()=>Math.random()-.5)};renderQuiz()}
+function renderQuiz(){let q=quiz, c=q.order[q.index], total=q.order.length, name=q.set.name;tab='';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ let top=`<div class="row between"><button class="btn ghost" onclick="finishQuiz()">← Beenden</button><span class="badge">${q.index+1} / ${total}</span></div><div class="progress" style="margin:14px 0 20px"><span style="width:${q.index/total*100}%"></span></div><p class="muted small">${esc(name)} · ${modeName(q.mode)}</p>`;
+ let body='';
+ if(q.mode==='flash'){body=`<div class="card flash" id="flashcard" onclick="this.dataset.flip=this.dataset.flip==='1'?'0':'1';this.innerHTML=this.dataset.flip==='1'?'${esc(c.a).replace(/'/g,"&#39;")}':'${esc(c.q).replace(/'/g,"&#39;")}'">${esc(c.q)}</div><p class="muted small" style="text-align:center">Tippe auf die Karte, um die Antwort zu sehen.</p><div class="row"><button class="btn ghost" onclick="nextCard()">Weiter</button><button class="btn" onclick="markKnown()">Gewusst ✓</button></div>`}
+ if(q.mode==='mc'){let opts=[c.a,...q.order.filter(x=>x!==c).map(x=>x.a)].slice(0,4).sort(()=>Math.random()-.5);body=`<div class="card"><h2>${esc(c.q)}</h2>${opts.map(o=>`<button class="option" onclick="answerMC(this,${JSON.stringify(o).replace(/"/g,'&quot;')})">${esc(o)}</button>`).join('')}<div id="feedback"></div></div>`}
+ if(q.mode==='fill'){let blank=c.q.includes('________')?c.q:c.q+' (Ergänze die passende Antwort.)';body=`<div class="card"><h2>${esc(blank)}</h2><div class="field"><input id="fillanswer" placeholder="Deine Antwort"></div><button class="btn" onclick="answerFill()">Prüfen</button><div id="feedback"></div></div>`}
+ if(q.mode==='tf'){body=`<div class="card"><h2>Richtig oder falsch?</h2><p>${esc(c.q.includes('________')?c.q.replace('________',c.a):c.q)}</p><button class="option" onclick="answerTF(true)">Richtig</button><button class="option" onclick="answerTF(false)">Falsch</button><div id="feedback"></div><p class="muted small">Hinweis: Bei automatisch erzeugten Aussagen ist diese Runde eine einfache Lernkontrolle.</p></div>`}
+ if(q.mode==='match'){body=`<div class="card"><h2>Welche Antwort gehört dazu?</h2><p>${esc(c.q)}</p>${q.order.slice(0,4).map((x,i)=>`<button class="option" onclick="answerMatch(this,${i})">${esc(x.a)}</button>`).join('')}<div id="feedback"></div></div>`}
+ $('#app').innerHTML=top+body;
+}
+function modeName(m){return ({flash:'Karteikarten',mc:'Multiple Choice',fill:'Lückentext',tf:'Richtig / Falsch',match:'Zuordnen'})[m]}
+function feedback(ok,text){let f=$('#feedback');if(f)f.innerHTML=`<div class="notice" style="background:${ok?'#eaf8ef':'#fff0f0'};color:${ok?'#21633a':'#8c3434'}">${ok?'✓ Gut gemacht!':'Noch nicht ganz.'} ${esc(text)}</div><button class="btn" onclick="nextCard()">Weiter</button>`;if(ok)quiz.score++}
+function answerMC(el,val){if(quiz.answered)return;quiz.answered=true;let c=quiz.order[quiz.index];feedback(val===c.a,val===c.a?'Das passt zur Rückseite der Karte.':'Die passende Antwort lautet: '+c.a);el.classList.add('selected')}
+function answerFill(){if(quiz.answered)return;quiz.answered=true;let c=quiz.order[quiz.index],v=$('#fillanswer').value.trim().toLowerCase(),a=c.a.toLowerCase();feedback(v===a,'Lösung: '+c.a)}
+function answerTF(v){if(quiz.answered)return;quiz.answered=true;let c=quiz.order[quiz.index];let trueClaim=c.q.includes('________');feedback(v===trueClaim,'Merke dir die passende Karte: '+c.a)}
+function answerMatch(el,i){if(quiz.answered)return;quiz.answered=true;let c=quiz.order[quiz.index];feedback(quiz.order[i]===c,'Die passende Erklärung lautet: '+c.a)}
+function markKnown(){quiz.score++;nextCard()}
+function nextCard(){quiz.answered=false;quiz.index++;if(quiz.index>=quiz.order.length)finishQuiz();else renderQuiz()}
+function finishQuiz(){if(!quiz)return;db.done++;save();let score=quiz.score,total=quiz.order.length;quiz=null;tab='home';render();modal(`<h2>Lernrunde beendet</h2><div class="hero"><div class="eyebrow">dein Ergebnis</div><h1>${score} von ${total}</h1><p>Du hast diese Runde abgeschlossen. Wiederhole die Karten, die noch nicht sicher sitzen.</p></div><button class="btn" onclick="closeModal()">Zurück zum Start</button>`)}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+render();
+</script></body></html>
